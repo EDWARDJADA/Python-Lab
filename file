@@ -1,0 +1,99 @@
+cd ~
+mkdir -p python_lab/src python_lab/tests python_lab/docs
+cd python_lab
+touch src/main.py src/utils.py src/config.py
+echo "My Python Lab Project" > docs/README.md
+tree
+.
+├── docs
+│   └── README.md
+├── src
+│   ├── config.py
+│   ├── main.py
+│   └── utils.py
+└── tests
+I first used `cd ~` to move to my home directory. I then used `mkdir -p python_lab/src python_lab/tests python_lab/docs` to create the main `python_lab` directory and its three subdirectories. The `cd python_lab` command moved me into the project directory. I used `touch` to create the three empty Python files: `main.py`, `utils.py`, and `config.py`. I used output redirection with `echo "My Python Lab Project" > docs/README.md` to create the README file and write the required line into it. Finally, I used the `tree` command to display the complete directory structure recursively.
+Separating a project into `src`, `tests`, and `docs` is good practice because it keeps the project organized and makes it easier to maintain. The `src` directory contains the application code, the `tests` directory is reserved for testing the code, and the `docs` directory contains project documentation and instructions. Even for a small project, this structure makes files easier to find, reduces confusion, and provides a good foundation for expanding the project later.
+cd ~/python_lab
+git init
+printf "__pycache__/\n*.pyc\n.env\n" > .gitignore
+git add .
+git status
+git commit -m "Initial Python lab project setup"
+git log --oneline.gitignore
+docs/README.md
+src/config.py
+src/main.py
+src/utils.py
+The `.gitignore` file tells Git which files or directories should not be tracked or included in commits. The `__pycache__/` pattern ignores Python cache folders that are automatically created when Python programs run, while `*.pyc` ignores compiled Python bytecode files. These files are generated automatically and do not need to be stored in the project repository. The `.env` entry also prevents environment files, which may contain private configuration information or credentials, from being committed.
+
+The commit history shows how a project has developed over time. It records commits made by developers, including commit messages, dates, and changes associated with each version. By reviewing the history, developers can understand what was changed, when it was changed, and why it was changed. This makes it easier to track progress, identify problems, and return to an earlier version when necessary.
+def square(n):
+    return n ** 2
+
+
+def is_even(n):
+    return n % 2 == 0
+
+
+def celsius_to_fahrenheit(c):
+    return (c * 9 / 5) + 32
+    from utils import square, is_even, celsius_to_fahrenheit
+
+
+number = float(input("Enter a number: "))
+
+print("Square:", square(number))
+
+if is_even(number):
+    print("The number is even.")
+else:
+    print("The number is odd.")
+
+print("Fahrenheit:", celsius_to_fahrenheit(number))
+Python's import system allows one Python file to use functions, classes, and other code defined in another Python file. In this project, `utils.py` contains the three reusable functions: `square()`, `is_even()`, and `celsius_to_fahrenheit()`. The statement `from utils import square, is_even, celsius_to_fahrenheit` in `main.py` imports those functions so that the main program can call them. Because both files are in the same `src` directory, Python can locate `utils.py` when `main.py` is executed from that directory. This separation keeps the reusable functions organized in one module while `main.py` focuses on interacting with the user and displaying results.
+I tested the program with three different input values: 10, 5, and 20. For 10, the program calculated a square of 100, identified the number as even, and converted it to 50°F. For 5, it calculated a square of 25, identified the number as odd, and converted it to 41°F. For 20, it calculated a square of 400, identified the number as even, and converted it to 68°F. All three tests produced the expected results, confirming that the program works correctly for the tested inputs.
+def square(n):
+    return n ** 2
+
+
+def is_even(n):
+    return n % 2 == 0
+
+
+def celsius_to_fahrenheit(c):
+    return (c * 9 / 5) + 32
+
+
+def greet(name):
+    return f"Hello, {name}! Welcome to the Python Lab."
+    from utils import square, is_even, celsius_to_fahrenheit, greet
+
+
+name = input("Enter your name: ")
+print(greet(name))
+
+number = float(input("Enter a number: "))
+
+print("Square:", square(number))
+
+if is_even(number):
+    print("The number is even.")
+else:
+    print("The number is odd.")
+
+print("Fahrenheit:", celsius_to_fahrenheit(number))
+def square(n):
+    return n ** 2
+
+
+def is_even(n):
+    return n % 2 == 0
+
+
+def celsius_to_fahrenheit(c):
+    return (c * 9 / 5) + 32
+
+
+def greet(name):
+    return f"Hello, {name}! Welcome to the Python Lab."
